@@ -16,10 +16,6 @@ type HeaderMenuLink = {
 };
 
 export const menuLinks: HeaderMenuLink[] = [
-  {
-    label: "Home",
-    href: "/",
-  },
 ];
 
 export const HeaderMenuLinks = () => {

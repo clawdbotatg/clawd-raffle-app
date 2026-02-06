@@ -13,12 +13,7 @@ const deployedContracts = {
           type: "constructor",
           inputs: [
             {
-              name: "_clawdToken",
-              type: "address",
-              internalType: "address",
-            },
-            {
-              name: "_devWallet",
+              name: "_clawd",
               type: "address",
               internalType: "address",
             },
@@ -28,66 +23,22 @@ const deployedContracts = {
               internalType: "uint256",
             },
             {
-              name: "_raffleDuration",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "_maxTickets",
-              type: "uint256",
-              internalType: "uint256",
+              name: "_owner",
+              type: "address",
+              internalType: "address",
             },
           ],
           stateMutability: "nonpayable",
         },
         {
           type: "function",
-          name: "BURN_ADDRESS",
+          name: "DEAD",
           inputs: [],
           outputs: [
             {
               name: "",
               type: "address",
               internalType: "address",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "BURN_BPS",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "DEV_BPS",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "WINNER_BPS",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
             },
           ],
           stateMutability: "view",
@@ -107,7 +58,7 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "clawdToken",
+          name: "clawd",
           inputs: [],
           outputs: [
             {
@@ -120,26 +71,13 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "currentRaffleId",
+          name: "currentRound",
           inputs: [],
           outputs: [
             {
               name: "",
               type: "uint256",
               internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "devWallet",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "address",
-              internalType: "address",
             },
           ],
           stateMutability: "view",
@@ -153,169 +91,13 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "getPotSize",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "getRaffleHistoryLength",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "getRaffleResult",
+          name: "getMyTickets",
           inputs: [
             {
-              name: "index",
+              name: "round",
               type: "uint256",
               internalType: "uint256",
             },
-          ],
-          outputs: [
-            {
-              name: "",
-              type: "tuple",
-              internalType: "struct ClawdRaffle.RaffleResult",
-              components: [
-                {
-                  name: "raffleId",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "winner",
-                  type: "address",
-                  internalType: "address",
-                },
-                {
-                  name: "potSize",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "winnerPayout",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "burned",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "devFee",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "ticketsSold",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "endTime",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-              ],
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "getRecentResults",
-          inputs: [
-            {
-              name: "count",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          outputs: [
-            {
-              name: "",
-              type: "tuple[]",
-              internalType: "struct ClawdRaffle.RaffleResult[]",
-              components: [
-                {
-                  name: "raffleId",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "winner",
-                  type: "address",
-                  internalType: "address",
-                },
-                {
-                  name: "potSize",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "winnerPayout",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "burned",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "devFee",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "ticketsSold",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-                {
-                  name: "endTime",
-                  type: "uint256",
-                  internalType: "uint256",
-                },
-              ],
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "getTimeRemaining",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "getUserTickets",
-          inputs: [
             {
               name: "user",
               type: "address",
@@ -333,60 +115,17 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "hasEntered",
+          name: "getRoundInfo",
           inputs: [
             {
-              name: "",
+              name: "round",
               type: "uint256",
               internalType: "uint256",
-            },
-            {
-              name: "",
-              type: "address",
-              internalType: "address",
             },
           ],
           outputs: [
             {
-              name: "",
-              type: "bool",
-              internalType: "bool",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "lastResult",
-          inputs: [],
-          outputs: [
-            {
-              name: "raffleId",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "winner",
-              type: "address",
-              internalType: "address",
-            },
-            {
-              name: "potSize",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "winnerPayout",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "burned",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "devFee",
+              name: "prizePool",
               type: "uint256",
               internalType: "uint256",
             },
@@ -396,20 +135,17 @@ const deployedContracts = {
               internalType: "uint256",
             },
             {
-              name: "endTime",
-              type: "uint256",
-              internalType: "uint256",
+              name: "winner",
+              type: "address",
+              internalType: "address",
             },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "maxTicketsPerRaffle",
-          inputs: [],
-          outputs: [
             {
-              name: "",
+              name: "drawn",
+              type: "bool",
+              internalType: "bool",
+            },
+            {
+              name: "endTime",
               type: "uint256",
               internalType: "uint256",
             },
@@ -431,33 +167,14 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "raffleDuration",
+          name: "renounceOwnership",
           inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
+          outputs: [],
+          stateMutability: "nonpayable",
         },
         {
           type: "function",
-          name: "raffleEndTime",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "raffleHistory",
+          name: "rounds",
           inputs: [
             {
               name: "",
@@ -467,32 +184,7 @@ const deployedContracts = {
           ],
           outputs: [
             {
-              name: "raffleId",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "winner",
-              type: "address",
-              internalType: "address",
-            },
-            {
-              name: "potSize",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "winnerPayout",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "burned",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "devFee",
+              name: "prizePool",
               type: "uint256",
               internalType: "uint256",
             },
@@ -502,58 +194,22 @@ const deployedContracts = {
               internalType: "uint256",
             },
             {
+              name: "winner",
+              type: "address",
+              internalType: "address",
+            },
+            {
+              name: "drawn",
+              type: "bool",
+              internalType: "bool",
+            },
+            {
               name: "endTime",
               type: "uint256",
               internalType: "uint256",
             },
           ],
           stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "renounceOwnership",
-          inputs: [],
-          outputs: [],
-          stateMutability: "nonpayable",
-        },
-        {
-          type: "function",
-          name: "setDevWallet",
-          inputs: [
-            {
-              name: "_newWallet",
-              type: "address",
-              internalType: "address",
-            },
-          ],
-          outputs: [],
-          stateMutability: "nonpayable",
-        },
-        {
-          type: "function",
-          name: "setMaxTickets",
-          inputs: [
-            {
-              name: "_newMax",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          outputs: [],
-          stateMutability: "nonpayable",
-        },
-        {
-          type: "function",
-          name: "setRaffleDuration",
-          inputs: [
-            {
-              name: "_newDuration",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          outputs: [],
-          stateMutability: "nonpayable",
         },
         {
           type: "function",
@@ -570,19 +226,42 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "ticketHolders",
+          name: "startRound",
+          inputs: [
+            {
+              name: "prizeAmount",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "duration",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "ticketCounts",
           inputs: [
             {
               name: "",
               type: "uint256",
               internalType: "uint256",
             },
-          ],
-          outputs: [
             {
               name: "",
               type: "address",
               internalType: "address",
+            },
+          ],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
             },
           ],
           stateMutability: "view",
@@ -615,45 +294,6 @@ const deployedContracts = {
         },
         {
           type: "function",
-          name: "totalPlayed",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "totalRafflesCompleted",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "totalTickets",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
           name: "transferOwnership",
           inputs: [
             {
@@ -664,100 +304,6 @@ const deployedContracts = {
           ],
           outputs: [],
           stateMutability: "nonpayable",
-        },
-        {
-          type: "function",
-          name: "uniquePlayers",
-          inputs: [],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "function",
-          name: "userTickets",
-          inputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-            {
-              name: "",
-              type: "address",
-              internalType: "address",
-            },
-          ],
-          outputs: [
-            {
-              name: "",
-              type: "uint256",
-              internalType: "uint256",
-            },
-          ],
-          stateMutability: "view",
-        },
-        {
-          type: "event",
-          name: "DevWalletUpdated",
-          inputs: [
-            {
-              name: "oldWallet",
-              type: "address",
-              indexed: false,
-              internalType: "address",
-            },
-            {
-              name: "newWallet",
-              type: "address",
-              indexed: false,
-              internalType: "address",
-            },
-          ],
-          anonymous: false,
-        },
-        {
-          type: "event",
-          name: "MaxTicketsUpdated",
-          inputs: [
-            {
-              name: "oldMax",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-            {
-              name: "newMax",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-          ],
-          anonymous: false,
-        },
-        {
-          type: "event",
-          name: "NewRaffleStarted",
-          inputs: [
-            {
-              name: "raffleId",
-              type: "uint256",
-              indexed: true,
-              internalType: "uint256",
-            },
-            {
-              name: "endTime",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-          ],
-          anonymous: false,
         },
         {
           type: "event",
@@ -780,40 +326,22 @@ const deployedContracts = {
         },
         {
           type: "event",
-          name: "RaffleDrawn",
+          name: "RoundStarted",
           inputs: [
             {
-              name: "raffleId",
+              name: "round",
               type: "uint256",
               indexed: true,
               internalType: "uint256",
             },
             {
-              name: "winner",
-              type: "address",
-              indexed: true,
-              internalType: "address",
-            },
-            {
-              name: "potSize",
+              name: "prizePool",
               type: "uint256",
               indexed: false,
               internalType: "uint256",
             },
             {
-              name: "winnerPayout",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-            {
-              name: "burned",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-            {
-              name: "devFee",
+              name: "endTime",
               type: "uint256",
               indexed: false,
               internalType: "uint256",
@@ -823,48 +351,10 @@ const deployedContracts = {
         },
         {
           type: "event",
-          name: "RaffleDurationUpdated",
+          name: "TicketBought",
           inputs: [
             {
-              name: "oldDuration",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-            {
-              name: "newDuration",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-          ],
-          anonymous: false,
-        },
-        {
-          type: "event",
-          name: "TicketPriceUpdated",
-          inputs: [
-            {
-              name: "oldPrice",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-            {
-              name: "newPrice",
-              type: "uint256",
-              indexed: false,
-              internalType: "uint256",
-            },
-          ],
-          anonymous: false,
-        },
-        {
-          type: "event",
-          name: "TicketsPurchased",
-          inputs: [
-            {
-              name: "raffleId",
+              name: "round",
               type: "uint256",
               indexed: true,
               internalType: "uint256",
@@ -882,7 +372,32 @@ const deployedContracts = {
               internalType: "uint256",
             },
             {
-              name: "totalCost",
+              name: "burned",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+          ],
+          anonymous: false,
+        },
+        {
+          type: "event",
+          name: "WinnerDrawn",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              indexed: true,
+              internalType: "uint256",
+            },
+            {
+              name: "winner",
+              type: "address",
+              indexed: true,
+              internalType: "address",
+            },
+            {
+              name: "prize",
               type: "uint256",
               indexed: false,
               internalType: "uint256",
@@ -931,6 +446,447 @@ const deployedContracts = {
       ],
       inheritedFunctions: {},
       deployedOnBlock: 41478755,
+    },
+    CLAWDRaffle: {
+      address: "0xd42fcb8a504829008f8e5d5fba9c6233ae56c297",
+      abi: [
+        {
+          type: "constructor",
+          inputs: [
+            {
+              name: "_clawd",
+              type: "address",
+              internalType: "address",
+            },
+            {
+              name: "_ticketPrice",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "_owner",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "DEAD",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "buyTickets",
+          inputs: [
+            {
+              name: "count",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "clawd",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "address",
+              internalType: "contract IERC20",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "currentRound",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "draw",
+          inputs: [],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "getMyTickets",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "user",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "getRoundInfo",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [
+            {
+              name: "prizePool",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "ticketsSold",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "winner",
+              type: "address",
+              internalType: "address",
+            },
+            {
+              name: "drawn",
+              type: "bool",
+              internalType: "bool",
+            },
+            {
+              name: "endTime",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "owner",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "renounceOwnership",
+          inputs: [],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "rounds",
+          inputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [
+            {
+              name: "prizePool",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "ticketsSold",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "winner",
+              type: "address",
+              internalType: "address",
+            },
+            {
+              name: "drawn",
+              type: "bool",
+              internalType: "bool",
+            },
+            {
+              name: "endTime",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "setTicketPrice",
+          inputs: [
+            {
+              name: "_newPrice",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "startRound",
+          inputs: [
+            {
+              name: "prizeAmount",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "duration",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "function",
+          name: "ticketCounts",
+          inputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+            {
+              name: "",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "ticketPrice",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "totalBurned",
+          inputs: [],
+          outputs: [
+            {
+              name: "",
+              type: "uint256",
+              internalType: "uint256",
+            },
+          ],
+          stateMutability: "view",
+        },
+        {
+          type: "function",
+          name: "transferOwnership",
+          inputs: [
+            {
+              name: "newOwner",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+          outputs: [],
+          stateMutability: "nonpayable",
+        },
+        {
+          type: "event",
+          name: "OwnershipTransferred",
+          inputs: [
+            {
+              name: "previousOwner",
+              type: "address",
+              indexed: true,
+              internalType: "address",
+            },
+            {
+              name: "newOwner",
+              type: "address",
+              indexed: true,
+              internalType: "address",
+            },
+          ],
+          anonymous: false,
+        },
+        {
+          type: "event",
+          name: "RoundStarted",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              indexed: true,
+              internalType: "uint256",
+            },
+            {
+              name: "prizePool",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+            {
+              name: "endTime",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+          ],
+          anonymous: false,
+        },
+        {
+          type: "event",
+          name: "TicketBought",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              indexed: true,
+              internalType: "uint256",
+            },
+            {
+              name: "buyer",
+              type: "address",
+              indexed: true,
+              internalType: "address",
+            },
+            {
+              name: "count",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+            {
+              name: "burned",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+          ],
+          anonymous: false,
+        },
+        {
+          type: "event",
+          name: "WinnerDrawn",
+          inputs: [
+            {
+              name: "round",
+              type: "uint256",
+              indexed: true,
+              internalType: "uint256",
+            },
+            {
+              name: "winner",
+              type: "address",
+              indexed: true,
+              internalType: "address",
+            },
+            {
+              name: "prize",
+              type: "uint256",
+              indexed: false,
+              internalType: "uint256",
+            },
+          ],
+          anonymous: false,
+        },
+        {
+          type: "error",
+          name: "OwnableInvalidOwner",
+          inputs: [
+            {
+              name: "owner",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+        },
+        {
+          type: "error",
+          name: "OwnableUnauthorizedAccount",
+          inputs: [
+            {
+              name: "account",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+        },
+        {
+          type: "error",
+          name: "ReentrancyGuardReentrantCall",
+          inputs: [],
+        },
+        {
+          type: "error",
+          name: "SafeERC20FailedOperation",
+          inputs: [
+            {
+              name: "token",
+              type: "address",
+              internalType: "address",
+            },
+          ],
+        },
+      ],
+      inheritedFunctions: {},
+      deployedOnBlock: 41782162,
     },
   },
 } as const;

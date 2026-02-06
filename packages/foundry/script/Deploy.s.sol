@@ -2,11 +2,11 @@
 pragma solidity ^0.8.19;
 
 import "./DeployHelpers.s.sol";
-import { DeployClawdRaffle } from "./DeployClawdRaffle.s.sol";
+import { DeployCLAWDRaffle } from "./DeployCLAWDRaffle.s.sol";
 
 contract DeployScript is ScaffoldETHDeploy {
-    function run() external {
-        DeployClawdRaffle deployRaffle = new DeployClawdRaffle();
-        deployRaffle.run();
-    }
+  function run() external {
+    DeployCLAWDRaffle deployRaffle = new DeployCLAWDRaffle();
+    deployRaffle.run();
+  }
 }

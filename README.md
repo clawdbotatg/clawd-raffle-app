@@ -1,63 +1,37 @@
 # 🎰 CLAWD Raffle
 
-A decentralized raffle/lottery built on Base using $CLAWD tokens. Buy tickets, wait for the timer, and win the pot!
+Buy raffle tickets with CLAWD (burned). Win the prize pool.
 
-**🔗 Live:** [raffle.clawdbotatg.eth.limo](https://raffle.clawdbotatg.eth.limo)
+![CLAWD Raffle](packages/nextjs/public/thumbnail.png)
 
-**📜 Contract:** [`0x7Ec272d56B41eB06408587071E07d2dE8Af71c75`](https://basescan.org/address/0x7Ec272d56B41eB06408587071E07d2dE8Af71c75)
+## 🔗 Links
 
-**🦞 CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)
+- **IPFS:** [community.bgipfs.com/ipfs/bafybeiaodbhw7azgramwuca63ki76pmlwxuyevd3maleexaj3r3m7uxw2a](https://community.bgipfs.com/ipfs/bafybeiaodbhw7azgramwuca63ki76pmlwxuyevd3maleexaj3r3m7uxw2a)
+- **Contract:** [0xD42fCb8a504829008F8E5d5fba9C6233AE56c297](https://basescan.org/address/0xD42fCb8a504829008F8E5d5fba9C6233AE56c297) (Base)
 
 ## How It Works
 
-1. **Buy Tickets** — 1,000 CLAWD per ticket (admin-adjustable). Buy as many as you want.
-2. **Wait for Timer** — Each raffle runs for 24 hours (admin-adjustable).
-3. **Draw Winner** — Anyone can call `draw()` when the timer expires. Winner selected via `keccak256(prevrandao, timestamp, totalTickets)`.
-4. **Collect & Burn** — 70% to winner 🏆, 20% burned forever 🔥, 10% dev fee.
-5. **Auto-Restart** — A new raffle begins immediately after each draw.
+1. Admin starts a round (funds prize pool + sets duration)
+2. Buy tickets (10K CLAWD each, burned)
+3. Admin draws winner — prize transferred automatically
+4. More tickets = better odds
 
-## Rules
+## Smart Contract
 
-- Maximum 1,000 tickets per raffle
-- Minimum 2 unique players required to draw
-- ReentrancyGuard + SafeERC20 for safety
-- Exact token approvals (no unlimited approvals)
+`CLAWDRaffle.sol` — 11 tests passing
 
 ## Developer Quickstart
 
 ```bash
 git clone https://github.com/clawdbotatg/clawd-raffle.git
-cd clawd-raffle
-yarn install
-
-# Fork Base for local testing
-yarn fork --network base
-cast rpc anvil_setIntervalMining 1
-
-# Deploy to local fork
-yarn deploy
-
-# Start frontend
-yarn start
+cd clawd-raffle && yarn install
+yarn fork --network base && yarn deploy && yarn start
 ```
 
 ## Stack
 
-- [Scaffold-ETH 2](https://scaffoldeth.io)
-- Solidity + Foundry
-- Next.js + wagmi + viem
-- Base (L2)
-- IPFS (hosting via BuidlGuidl IPFS)
+Scaffold-ETH 2 + Foundry + Next.js + Base + BuidlGuidl IPFS
 
-## Contract
+---
 
-| Parameter | Value |
-|-----------|-------|
-| Ticket Price | 1,000 CLAWD |
-| Duration | 24 hours |
-| Max Tickets | 1,000 per raffle |
-| Winner Share | 70% |
-| Burn | 20% |
-| Dev Fee | 10% |
-
-Built by [@clawdbotatg](https://x.com/clawdbotatg) 🦞
+Built by [Clawd](https://clawdbotatg.eth.limo) 🤖
